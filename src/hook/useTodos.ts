@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "sonner";
+import api from "../api";
 
 // กำหนด type ของข้อมูล Note
 interface Todo {
@@ -11,7 +12,7 @@ interface Todo {
   completed: boolean;
 }
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = "localhost:8080/api";
 
 // ฟังก์ชันช่วยจัดการ Error
 const getErrMsg = (err: unknown) =>
@@ -34,7 +35,7 @@ export function useTodos() {
   const fetchTodos = async () => {
     setLoading(true);
     try {
-      const res = await axios.get<Todo[]>(`${API_BASE_URL}/notes`, {
+      const res = await api.get<Todo[]>(`/api/notes`, {
         params: searchParams,
       });
       setTodos(res.data);
@@ -61,7 +62,7 @@ export function useTodos() {
       return;
     }
     try {
-      const res = await axios.post<Todo>(`${API_BASE_URL}/notes`, {
+      const res = await api.post<Todo>(`/api/notes`, {
         title,
         content,
       });
@@ -80,7 +81,7 @@ export function useTodos() {
       return;
     }
     try {
-      const res = await axios.put<Todo>(`${API_BASE_URL}/notes/${id}`, {
+      const res = await api.put<Todo>(`/api/notes/${id}`, {
         title,
         content,
       });
@@ -95,7 +96,7 @@ export function useTodos() {
   // ฟังก์ชันสำหรับลบ Note
   const deleteTodo = async (id: number) => {
     try {
-      await axios.delete(`${API_BASE_URL}/notes/${id}`);
+      await api.delete(`/api/notes/${id}`);
       setTodos((prev) => prev.filter((todo) => todo.id !== id));
       toast.warning("Note deleted.");
     } catch (err) {
