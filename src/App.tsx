@@ -16,26 +16,28 @@ export default function App() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <Toaster position="top-right" richColors />
+    <section className="flex justify-center items-center w-full min-h-screen">
+      <div className="w-fit mx-auto p-6">
+        <Toaster position="top-right" richColors />
 
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-4xl font-extrabold underline">
-          Todo App (Refactored)
-        </h1>
-        <button
-          onClick={handleLogout}
-          className="bg-red-500 text-white px-3 py-1 rounded"
-        >
-          Logout
-        </button>
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-4xl font-extrabold underline">
+            Todo App (Refactored)
+          </h1>
+          <button
+            onClick={handleLogout}
+            className="bg-red-500 text-white px-3 py-1 rounded"
+          >
+            Logout
+          </button>
+        </div>
+
+        <SearchForm />
+        <AddTodoForm onAdd={addTodo} />
+
+        {loading && <p>Loading todos...</p>}
+        <TodoList todos={todos} onUpdate={updateTodo} onDelete={deleteTodo} />
       </div>
-
-      <SearchForm />
-      <AddTodoForm onAdd={addTodo} />
-
-      {loading && <p>Loading todos...</p>}
-      <TodoList todos={todos} onUpdate={updateTodo} onDelete={deleteTodo} />
-    </div>
+    </section>
   );
 }
